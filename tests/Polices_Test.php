@@ -35,7 +35,7 @@ final class Polices_Test extends TestCase {
 	/**
 	 * Rend le contenu de theme.json.
 	 *
-	 * @return array{settings: array{typography: array{fontFamilies: list<array{slug: string, fontFamily: string, fontFace: list<array{fontDisplay: string, src: list<string>}>}>}}, styles: array{typography: array{fontFamily: string}, elements: array{heading: array{typography: array<string, string>}}}}
+	 * @return array{settings: array{typography: array{fontFamilies: list<array{slug: string, fontFamily: string, fontFace: list<array{fontDisplay: string, src: list<string>}>}>, fontSizes: list<array{slug: string, size: string, fluid?: bool|array<string, string>}>}}, styles: array{typography: array{fontFamily: string, fontSize: string}, elements: array{heading: array{typography: array<string, string>}}}}
 	 */
 	private function theme_json(): array {
 		$contenu = file_get_contents( dirname( __DIR__ ) . '/theme.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -43,7 +43,7 @@ final class Polices_Test extends TestCase {
 		/**
 		 * Le contenu décodé de theme.json.
 		 *
-		 * @var array{settings: array{typography: array{fontFamilies: list<array{slug: string, fontFamily: string, fontFace: list<array{fontDisplay: string, src: list<string>}>}>}}, styles: array{typography: array{fontFamily: string}, elements: array{heading: array{typography: array<string, string>}}}} $theme
+		 * @var array{settings: array{typography: array{fontFamilies: list<array{slug: string, fontFamily: string, fontFace: list<array{fontDisplay: string, src: list<string>}>}>, fontSizes: list<array{slug: string, size: string, fluid?: bool|array<string, string>}>}}, styles: array{typography: array{fontFamily: string, fontSize: string}, elements: array{heading: array{typography: array<string, string>}}}} $theme
 		 */
 		$theme = json_decode( (string) $contenu, true, 512, JSON_THROW_ON_ERROR );
 
@@ -148,5 +148,30 @@ final class Polices_Test extends TestCase {
 			array( 'fontWeight' => '700' ),
 			$this->theme_json()['styles']['elements']['heading']['typography']
 		);
+	}
+
+	/**
+	 * Le texte courant du site fait 16 px, la taille minimale que Fabien tient pour un texte du site.
+	 */
+	public function test_le_texte_courant_fait_16_px(): void {
+		$theme   = $this->theme_json();
+		$tailles = array_column( $theme['settings']['typography']['fontSizes'], 'size', 'slug' );
+
+		$this->assertSame( 'var(--wp--preset--font-size--normal)', $theme['styles']['typography']['fontSize'] );
+		$this->assertSame( '1rem', $tailles['normal'] );
+	}
+
+	/**
+	 * Le texte courant garde ses 16 px sur un petit écran : WordPress ne rend pas fluide la taille normal.
+	 */
+	public function test_le_texte_courant_garde_16_px_sur_un_petit_ecran(): void {
+		foreach ( $this->theme_json()['settings']['typography']['fontSizes'] as $taille ) {
+			if ( 'normal' === $taille['slug'] ) {
+				$this->assertFalse( $taille['fluid'] ?? null );
+				return;
+			}
+		}
+
+		$this->fail( 'theme.json ne déclare aucune taille « normal ».' );
 	}
 }
