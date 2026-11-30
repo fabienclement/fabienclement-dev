@@ -151,7 +151,7 @@ final class Polices_Test extends TestCase {
 	}
 
 	/**
-	 * Le texte courant du site fait 16 px, la taille minimale que Fabien tient pour un texte du site.
+	 * Le texte courant du site fait 16 px, la taille que Fabien a retenue pour ce texte le 26/11/2026.
 	 */
 	public function test_le_texte_courant_fait_16_px(): void {
 		$theme   = $this->theme_json();
