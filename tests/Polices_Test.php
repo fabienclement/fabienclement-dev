@@ -174,4 +174,19 @@ final class Polices_Test extends TestCase {
 
 		$this->fail( 'theme.json ne déclare aucune taille « normal ».' );
 	}
+
+	/**
+	 * Le chapeau, le paragraphe sous le titre de l'accueil, fait 18 px à toute largeur d'écran.
+	 */
+	public function test_le_chapeau_fait_18_px_a_toute_largeur(): void {
+		foreach ( $this->theme_json()['settings']['typography']['fontSizes'] as $taille ) {
+			if ( 'chapeau' === $taille['slug'] ) {
+				$this->assertSame( '1.125rem', $taille['size'] );
+				$this->assertFalse( $taille['fluid'] ?? null );
+				return;
+			}
+		}
+
+		$this->fail( 'theme.json ne déclare aucune taille « chapeau ».' );
+	}
 }
