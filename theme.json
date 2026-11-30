@@ -15,7 +15,8 @@
 			"palette": [
 				{ "slug": "fond", "name": "Fond", "color": "#ffffff" },
 				{ "slug": "texte", "name": "Texte", "color": "#1a1a1a" },
-				{ "slug": "accent", "name": "Accent", "color": "#0b5cad" },
+				{ "slug": "encre", "name": "Encre", "color": "#1e2a3a" },
+				{ "slug": "accent", "name": "Or", "color": "#c89600" },
 				{ "slug": "discret", "name": "Discret", "color": "#f2f2f2" }
 			]
 		},
@@ -81,10 +82,10 @@
 		},
 		"elements": {
 			"link": {
-				"color": { "text": "var(--wp--preset--color--accent)" },
+				"color": { "text": "var(--wp--preset--color--encre)" },
 				"typography": { "textDecoration": "underline" },
 				":focus": {
-					"outline": { "color": "var(--wp--preset--color--accent)", "style": "solid", "width": "3px", "offset": "2px" }
+					"outline": { "color": "var(--wp--preset--color--encre)", "style": "solid", "width": "3px", "offset": "2px" }
 				}
 			},
 			"heading": { "typography": { "fontWeight": "700" } },
