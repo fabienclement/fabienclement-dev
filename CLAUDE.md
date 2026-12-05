@@ -20,7 +20,7 @@ WordPress charge le PHP du thème sans passer par Composer. Les dossiers `vendor
 
 `composer lint` lance PHPCS, qui contrôle les standards de WordPress sur la configuration de `phpcs.xml.dist`. Composer lance ensuite PHPStan, qui contrôle les types. `composer format` corrige ce qui se corrige seul. `composer test` lance PHPUnit sur `tests/`. Le sous-agent `verify-theme` lance ces contrôles avant un commit.
 
-Une valeur du design, dans `theme.json` ou dans un gabarit, se change sans test. Les tests couvrent le PHP du thème et les scripts de `bin/`.
+Une valeur du design, dans `theme.json` ou dans un gabarit, se change sans test.
 
 > POURQUOI : le 05/12/2026, Fabien a jugé qu'un test de couleur ou de taille recopie la valeur qu'il contrôle. Fabien relit lui-même le design du site. Ce choix déroge à la règle globale « tout changement de comportement s'accompagne d'un test ».
 
