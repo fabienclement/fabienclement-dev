@@ -20,6 +20,10 @@ WordPress charge le PHP du thème sans passer par Composer. Les dossiers `vendor
 
 `composer lint` lance PHPCS, qui contrôle les standards de WordPress sur la configuration de `phpcs.xml.dist`. Composer lance ensuite PHPStan, qui contrôle les types. `composer format` corrige ce qui se corrige seul. `composer test` lance PHPUnit sur `tests/`. Le sous-agent `verify-theme` lance ces contrôles avant un commit.
 
+Une valeur du design, dans `theme.json` ou dans un gabarit, se change sans test.
+
+> POURQUOI : le 05/12/2026, Fabien a jugé qu'un test de couleur ou de taille recopie la valeur qu'il contrôle. Fabien relit lui-même le design du site. Ce choix déroge à la règle globale « tout changement de comportement s'accompagne d'un test ».
+
 `tests/controle-surcharges.test.sh` éprouve le script `bin/controle-surcharges` sur le site Local, qui doit tourner. Ce test exporte la base dans `app/sql/`. Ce test crée ensuite une copie du gabarit `index`, puis supprime cette copie. Lance ce test avant de merger une pull request qui touche `bin/`.
 
 `functions.php` retire du HTML des pages et des en-têtes HTTP ce que WordPress y écrit sans utilité pour le site. `functions.php` ferme aussi les commentaires et les rétroliens. `functions.php` écrit enfin dans l'en-tête HTML la balise qui précharge la police romaine du thème. `tests/en-tete-html.test.sh` éprouve ce retrait et ce préchargement. `tests/commentaires.test.sh` éprouve cette fermeture. Ces tests interrogent le site Local, qui doit tourner. Lance ces tests avant de merger une pull request qui touche `functions.php` ou `bin/`.
